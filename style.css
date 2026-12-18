@@ -1,16 +1,105 @@
+/* Volta por Inteiro — visual das páginas de aceite.
+   Capa sempre inteira: sem zoom, sem proporção fixa, sem corte.
+   Variação leve por bloco da esteira, identificada pelo texto alternativo
+   da capa de cada página (os HTML e o snippet da Kiwify não mudam). */
 *{box-sizing:border-box}
-body{margin:0;background:#fff9ee;color:#1f2430;font-family:Arial,Helvetica,sans-serif;line-height:1.55;overflow-x:hidden}
-main{max-width:720px;margin:0 auto;padding:20px 18px 40px}
-.eyebrow{background:#f5c400;color:#111;font-weight:700;font-size:13px;letter-spacing:.04em;text-align:center;padding:10px 12px;border-radius:8px;margin:0 0 44px;position:relative;z-index:1}
-.capa{width:100%;aspect-ratio:16/8;object-fit:cover;object-position:center 42%;transform:scale(1.38);border-radius:12px;display:block}
-h1{font-size:34px;line-height:1.15;text-align:center;margin:52px 0 14px;position:relative}
-p{font-size:18px;text-align:center;margin:0 0 18px}
-ul{list-style:none;padding:0;margin:0 auto 22px;max-width:560px;font-size:17px}
-li{margin:10px 0;padding-left:30px;position:relative}
-li::before{content:"✓";position:absolute;left:0;color:#b98a00;font-weight:700}
-.preco{font-size:20px;font-weight:800;text-align:center;margin:22px 0}
-.destaque{color:#b98a00;text-align:center;font-size:22px}
-button[id^="kiwify-upsell-trigger-"]{width:100%;background:#f2c511!important;color:#111!important;border:none!important;border-radius:12px!important;padding:18px 16px!important;font-size:19px!important;font-weight:800;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
-div[id^="kiwify-upsell-cancel-trigger-"]{display:block;text-align:center;margin:16px auto 0;padding:14px 10px;font-size:16px;color:#333;text-decoration:underline;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
-footer{text-align:center;color:#6b7280;font-size:13px;margin-top:34px}
-.lista{text-align:left;font-size:17px}.lista li{padding-left:0}.lista li::before{content:""}
+body{
+  --accent:#f2b705;--accent2:#ffd23f;--accent-dark:#96690a;--on-accent:#1d1600;
+  --soft:#fff3cf;--bg1:#fff6dd;--bg2:#ffedbe;--ink:#1f2430;--capa-radius:20px;
+  margin:0;color:var(--ink);
+  font-family:"Segoe UI",system-ui,-apple-system,Arial,Helvetica,sans-serif;
+  line-height:1.55;overflow-x:hidden;
+  background:linear-gradient(180deg,var(--bg1) 0,var(--bg2) 340px,#fffdf7 760px);
+}
+/* Bloco criativo: verde-azulado, capa em moldura tipo foto impressa */
+body:has(.capa[alt*="Fotografia com o Celular"]),
+body:has(.capa[alt*="Hobbies de Fim de Semana"]){
+  --accent:#0e7c86;--accent2:#17a2b0;--accent-dark:#0a5c64;--on-accent:#ffffff;
+  --soft:#dff3f4;--bg1:#e6f5f5;--bg2:#cdecee;--capa-radius:8px;
+}
+/* Bloco pet: verde, capa um pouco menor e bem arredondada */
+body:has(.capa[alt*="Companheiro de Quatro Patas"]),
+body:has(.capa[alt*="Adestramento Essencial em Casa"]),
+body:has(.capa[alt*="Kit de Cuidados e Rotina do Pet"]){
+  --accent:#4c8a3f;--accent2:#6aa855;--accent-dark:#35632a;--on-accent:#ffffff;
+  --soft:#e7f2df;--bg1:#eef6e6;--bg2:#ddefc9;--capa-radius:28px;
+}
+/* Bloco cozinha: laranja queimado, capa com filete ao redor */
+body:has(.capa[alt*="Cozinha para Um"]),
+body:has(.capa[alt*="Marmitas da Semana em 2 Horas"]),
+body:has(.capa[alt*="Receitas Rápidas de 15 Minutos"]){
+  --accent:#d95d26;--accent2:#f07f3c;--accent-dark:#a8431a;--on-accent:#ffffff;
+  --soft:#ffe9db;--bg1:#fff1e6;--bg2:#ffe0c7;--capa-radius:16px;
+}
+/* Bloco finanças: azul petróleo, capa mais sóbria */
+body:has(.capa[alt*="Finanças do Recomeço"]),
+body:has(.capa[alt*="Plano Completo de Organização Financeira da Casa"]){
+  --accent:#175f7a;--accent2:#1f7fa3;--accent-dark:#0f4256;--on-accent:#ffffff;
+  --soft:#e0eef4;--bg1:#e9f2f6;--bg2:#d2e6ef;--capa-radius:12px;
+}
+main{max-width:720px;margin:14px auto 28px;padding:22px 20px 36px;
+  background:rgba(255,255,255,.9);border:1px solid rgba(31,36,48,.07);
+  border-radius:26px;box-shadow:0 18px 45px rgba(31,36,48,.13)}
+@media (max-width:560px){
+  main{margin:10px 10px 22px;padding:18px 16px 30px;border-radius:22px}
+}
+.eyebrow{background:var(--accent);color:var(--on-accent);font-weight:800;
+  font-size:13px;letter-spacing:.05em;text-align:center;padding:11px 14px;
+  border-radius:999px;margin:0 0 18px;box-shadow:0 8px 20px rgba(31,36,48,.16)}
+.capa{display:block;width:100%;max-width:600px;height:auto;margin:0 auto;
+  border-radius:var(--capa-radius);box-shadow:0 16px 36px rgba(31,36,48,.22)}
+body:has(.capa[alt*="Fotografia com o Celular"]) .capa,
+body:has(.capa[alt*="Hobbies de Fim de Semana"]) .capa{
+  padding:10px 10px 34px;background:#ffffff;transform:rotate(-.6deg)}
+body:has(.capa[alt*="Companheiro de Quatro Patas"]) .capa,
+body:has(.capa[alt*="Adestramento Essencial em Casa"]) .capa,
+body:has(.capa[alt*="Kit de Cuidados e Rotina do Pet"]) .capa{width:94%}
+body:has(.capa[alt*="Cozinha para Um"]) .capa,
+body:has(.capa[alt*="Marmitas da Semana em 2 Horas"]) .capa,
+body:has(.capa[alt*="Receitas Rápidas de 15 Minutos"]) .capa{
+  outline:3px solid var(--soft);outline-offset:5px}
+body:has(.capa[alt*="Finanças do Recomeço"]) .eyebrow,
+body:has(.capa[alt*="Plano Completo de Organização Financeira da Casa"]) .eyebrow{
+  background:var(--accent-dark)}
+h1{font-size:clamp(30px,7.5vw,42px);line-height:1.12;letter-spacing:-.01em;
+  text-align:center;margin:28px 0 14px}
+h1::after{content:"";display:block;width:64px;height:5px;border-radius:999px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));margin:16px auto 0}
+p{font-size:18px;color:#39414e;text-align:center;margin:0 auto 18px;max-width:600px}
+ul{list-style:none;padding:0;margin:0 auto 22px;max-width:580px;font-size:17px}
+li{position:relative;margin:10px 0;padding:13px 16px 13px 48px;background:#ffffff;
+  border:1px solid rgba(31,36,48,.07);border-radius:16px;
+  box-shadow:0 6px 18px rgba(31,36,48,.06);text-align:left}
+li::before{content:"✓";position:absolute;left:14px;top:50%;
+  transform:translateY(-50%);width:24px;height:24px;border-radius:50%;
+  background:var(--soft);color:var(--accent-dark);font-weight:800;
+  font-size:15px;line-height:24px;text-align:center}
+.preco{font-size:21px;font-weight:800;text-align:center;margin:24px auto;
+  padding:16px 18px;max-width:580px;background:var(--soft);
+  border:1.5px dashed var(--accent);border-radius:18px}
+.destaque{color:var(--accent-dark);text-align:center;font-size:22px;font-weight:700}
+button[id^="kiwify-upsell-trigger-"]{display:block;width:100%;max-width:580px;
+  margin:0 auto;background:linear-gradient(180deg,var(--accent2),var(--accent))!important;
+  color:var(--on-accent)!important;border:none!important;border-radius:18px!important;
+  padding:20px 16px!important;font-size:20px!important;font-weight:800;
+  letter-spacing:.01em;cursor:pointer;
+  box-shadow:0 14px 30px rgba(31,36,48,.25),inset 0 1px 0 rgba(255,255,255,.45);
+  transition:transform .12s ease,box-shadow .12s ease;
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+  -webkit-tap-highlight-color:transparent}
+button[id^="kiwify-upsell-trigger-"]:active{transform:scale(.985);
+  box-shadow:0 8px 18px rgba(31,36,48,.22)}
+div[id^="kiwify-upsell-cancel-trigger-"]{display:block;text-align:center;
+  margin:10px auto 0;padding:16px 10px;font-size:15.5px;color:#667085;
+  text-decoration:underline;text-underline-offset:3px;cursor:pointer;
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+  -webkit-tap-highlight-color:transparent}
+footer{text-align:center;color:#6b7280;font-size:13px;margin-top:30px;
+  border-top:1px solid rgba(31,36,48,.09);padding-top:18px}
+.lista{text-align:left;font-size:17px}
+.lista li{padding:12px 16px}
+.lista li::before{content:""}
+.lista a{color:var(--accent-dark);font-weight:700;text-decoration:none}
+.lista a:hover{text-decoration:underline}
+a:focus-visible,button[id^="kiwify-upsell-trigger-"]:focus-visible{
+  outline:3px solid var(--accent-dark);outline-offset:3px}
