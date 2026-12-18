@@ -103,3 +103,4 @@ footer{text-align:center;color:#6b7280;font-size:13px;margin-top:30px;
 .lista a:hover{text-decoration:underline}
 a:focus-visible,button[id^="kiwify-upsell-trigger-"]:focus-visible{
   outline:3px solid var(--accent-dark);outline-offset:3px}
+.lista li::before{display:none}
